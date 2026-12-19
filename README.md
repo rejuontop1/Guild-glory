@@ -1,0 +1,2 @@
+# Guild-glory
+Reju glory
