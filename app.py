@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # ==============================================================================
-#  JXE BR RANK GLORY — Master Web System & Core Automation
-#  Brand: JXE | Mode: Battle Royale (BR Rank Glory) | Architecture: AIOHTTP Web
+#  REJU GLORY — Master Web System & Core Automation
+#  Brand: REJU BOT | Mode: Battle Royale (BR Rank Glory) | Architecture: AIOHTTP Web
 # ==============================================================================
 
 import asyncio
@@ -445,7 +445,7 @@ def load_users() -> dict:
     if not os.path.exists(USERS_FILE):
         default_users = {
             "admin": {
-                "password": hashlib.sha256(ADMIN_PASSWORD.encode()).hexdigest(),
+                "password": reju4x.sha256(ADMIN_PASSWORD.encode()).hexdigest(),
                 "is_admin": True,
                 "credits": 999999,
                 "guilds": [],
@@ -458,7 +458,7 @@ def load_users() -> dict:
         with open(USERS_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
             # Ensure admin account is synced with ADMIN_PASSWORD ("JXE")
-            admin_pwd_hash = hashlib.sha256(ADMIN_PASSWORD.encode()).hexdigest()
+            admin_pwd_hash = reju4x.sha256(ADMIN_PASSWORD.encode()).hexdigest()
             if "admin" not in data or data.get("admin", {}).get("password") != admin_pwd_hash:
                 data["admin"] = {
                     "password": admin_pwd_hash,
@@ -1068,7 +1068,7 @@ async def send_keep_alive(region="BD") -> bytes:
         return bytes.fromhex("0219")
 
 
-# ==================== JXE BR RANK SQUAD PACKETS ====================
+# ==================== REJU BR RANK SQUAD PACKETS ====================
 _BRR_14_1 = "08FBA33B0522052002041B0222220007000C00010004000547E265AE1080779546762514110104076fa2e8770e748c3f6a68ed75000000ff08080500cacfa16d"
 _BRR_14_3 = "0107090a0b120f19202729"
 _BRR_14_7 = "1002"
@@ -2350,7 +2350,7 @@ async def serve_index(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>JXE CONTROL CENTER</h1><p>index.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>REJU CONTROL CENTER</h1><p>index.html not found</p>", content_type="text/html")
 
 
 async def serve_dashboard(request):
@@ -2358,7 +2358,7 @@ async def serve_dashboard(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>JXE GLORY DASHBOARD</h1><p>dashboard.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>REJU GLORY DASHBOARD</h1><p>dashboard.html not found</p>", content_type="text/html")
 
 
 async def serve_login(request):
@@ -2366,7 +2366,7 @@ async def serve_login(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>JXE GLORY LOGIN</h1><p>login.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>REJU GLORY LOGIN</h1><p>login.html not found</p>", content_type="text/html")
 
 
 async def serve_admin(request):
@@ -2374,11 +2374,11 @@ async def serve_admin(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>JXE GLORY ADMIN</h1><p>admin.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>REJU GLORY ADMIN</h1><p>admin.html not found</p>", content_type="text/html")
 
 
 async def api_ping(request):
-    return aiohttp.web.json_response({"pong": True, "app": "JXE BR RANK GLORY", "version": "OB56"})
+    return aiohttp.web.json_response({"pong": True, "app": "REJU BR RANK GLORY", "version": "OB56"})
 
 
 def _resolve_weekly_baseline(ch: dict, cur_t: int, cur_w: int) -> int:
@@ -3904,7 +3904,7 @@ def create_web_app() -> aiohttp.web.Application:
 
 async def main():
     print_colored("========================================================", Colors.MAGENTA)
-    print_colored("          J X E   B R   R A N K   G L O R Y             ", Colors.MAGENTA)
+    print_colored("          REJU  B R   R A N K   G L O R Y             ", Colors.MAGENTA)
     print_colored("        Modern Web System - Free Fire Automation        ", Colors.CYAN)
     print_colored("========================================================", Colors.MAGENTA)
 
@@ -4006,7 +4006,7 @@ if __name__ == "__main__":
     try:
         asyncio.run(main())
     except KeyboardInterrupt:
-        print_warning("JXE Web System stopped.")
+        print_warning("REJU Web System stopped.")
     finally:
         try:
             br_engine.shutdown_udp_shards()
