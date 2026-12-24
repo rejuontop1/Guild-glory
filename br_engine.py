@@ -220,7 +220,7 @@ def _gen_veraddr():
     Ver = d['latest_release_version']
     LoginBp = d['server_url'].replace('https://', '').replace('http://', '').rstrip('/')
     return (Ver, Ob, LoginBp)
-GEN_NAME_PREFIX = 'JXE_'
+GEN_NAME_PREFIX = 'REJU_'
 
 def _gen_name():
     chars = string.ascii_lowercase + string.digits
